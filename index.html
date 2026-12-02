@@ -84,22 +84,22 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
 }
 .option:hover .go { background: var(--accent); }
 
-/* Each option wears its own brand: engineering in the Carrillo Industries green, websites in
-   the navy and orange of the web design site (/web/). Same colors in light and dark mode. */
+/* Each option wears its own brand: engineering dark slate with Carrillo Industries green border
+   and traces, websites in the navy and orange of the web design site (/web/). Same colors in light and dark mode. */
 .option.eng {
-  --o-bg: #2E6E62; --o-ink: #F4F8F6; --o-ink-2: #D6E8E2; --o-accent: #BFE6DA; --o-code-2: #A9CFC4;
-  --o-btn: #F4F8F6; --o-btn-ink: #1F4F46; --o-btn-hover: #FFFFFF; --o-ring: #8FD3C1;
+  --o-bg: #16262A; --o-border: #4FA393; --o-ink: #EEF2EF; --o-ink-2: #BAC8C5; --o-accent: #4FA393; --o-code-2: #8C9C99;
+  --o-btn: #4FA393; --o-btn-ink: #0B1416; --o-btn-hover: #6CC2B0; --o-ring: #6CC2B0;
 }
 .option.web {
   --o-bg: #16233A; --o-ink: #FFFFFF; --o-ink-2: #C9D2DE; --o-accent: #FF7447; --o-code-2: #98A5B7;
-  --o-btn: #FF7447; --o-btn-ink: #1A0A04; --o-btn-hover: #FF8F6A; --o-ring: #FF7447;
+  --o-btn: #FF7447; --o-btn-ink: #1A0A04; --o-btn-hover: #FF8F6A; --o-ring: #FF7447; --o-border: #16233A;
   background-image:
     linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .option.web h2, .option.web .go { font-family: var(--display); }
-.option.eng, .option.web { background-color: var(--o-bg); color: var(--o-ink); border-color: var(--o-bg); }
+.option.eng, .option.web { background-color: var(--o-bg); color: var(--o-ink); border-color: var(--o-border); }
 .option.eng p, .option.web p { color: var(--o-ink-2); }
 .option.eng .code, .option.web .code { color: var(--o-accent); }
 .option.eng .code span:last-child, .option.web .code span:last-child { color: var(--o-code-2); }

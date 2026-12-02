@@ -6,6 +6,18 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
 alongside it.
 
+## [1.4.0] - 2026-12-01
+
+### Changed
+- The engineering card is now dark slate with a Carrillo Industries green border, green
+  circuit traces, green accents and a green button.
+- The website card's animation is now the wavy topographic contour lines from the web
+  design site's hero (WebGL), in its orange. The lines drift slowly and bend toward the
+  pointer. Without WebGL the card keeps its plain grid.
+
+### Removed
+- The grid-packet animation on the website card.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added
