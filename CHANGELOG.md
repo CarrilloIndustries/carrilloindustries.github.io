@@ -6,6 +6,14 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
 alongside it.
 
+## [1.3.0] - 2026-12-01
+
+### Added
+- Animated backgrounds behind the two service cards (`assets/splash-fx.js`, canvas):
+  circuit-board traces with signal pulses on the engineering card, and orange data packets
+  travelling the grid on the website card. The animation is dimmed under the text, and
+  visitors who ask for reduced motion see a still frame instead.
+
 ## [1.2.1] - 2026-12-01
 
 ### Changed

@@ -109,6 +109,16 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
 .option.eng:hover .go, .option.web:hover .go { background: var(--o-btn-hover); }
 .option.eng:focus-visible, .option.web:focus-visible { outline-color: var(--o-ring); }
 
+/* Animated backgrounds (assets/splash-fx.js). The canvas sits behind the card's content and is
+   dimmed on the left, where the text is, so the words stay easy to read. */
+.option { position: relative; overflow: hidden; isolation: isolate; }
+.option > * { position: relative; z-index: 1; }
+.option > .fx {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 45%, #000 85%);
+          mask-image: linear-gradient(100deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 45%, #000 85%);
+}
+
 .foot { text-align: center; font: 400 12.5px/1.5 var(--mono); color: var(--ink-3); }
 
 @media (max-width: 760px) {
@@ -129,6 +139,7 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
 
   <nav class="options" aria-label="Services">
     <a class="option eng" href="engineering/">
+      <canvas class="fx" aria-hidden="true"></canvas>
       <span class="code"><span>Option A</span><span>CI-ENG</span></span>
       <h2>Electronics engineering services</h2>
       <div class="body">
@@ -143,6 +154,7 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
       <span class="go">Engineering services &rarr;</span>
     </a>
     <a class="option web" href="web/">
+      <canvas class="fx" aria-hidden="true"></canvas>
       <span class="code"><span>Option B</span><span>CI-WEB</span></span>
       <h2>Website design services</h2>
       <div class="body">
@@ -162,5 +174,6 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
     <a href="mailto:cam.carrillo@carrilloindustries.com">cam.carrillo@carrilloindustries.com</a> · &copy; 2026 Carrillo Industries
   </footer>
 </main>
+<script src="assets/splash-fx.js" defer></script>
 </body>
 </html>

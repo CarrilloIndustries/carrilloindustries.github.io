@@ -6,6 +6,7 @@ page, served by GitHub Pages from this repository's `main` branch.
 - `index.html`: the splash page. It shows only the two services: electronics engineering and
   website design. Plain HTML and CSS, with no build step; edit it and push.
 - `engineering/index.html`: the electronics engineering page, laid out like a component datasheet.
+- `assets/splash-fx.js`: the animated backgrounds behind the splash page's two service cards.
 - `assets/`: favicon, share image (shown in link previews) and the WPF template screenshot.
 - `CNAME`: tells GitHub Pages to serve the site at carrilloindustries.com.
 
