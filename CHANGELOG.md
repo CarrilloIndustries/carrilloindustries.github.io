@@ -6,6 +6,12 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
 alongside it.
 
+## [1.4.2] - 2026-12-01
+
+### Changed
+- The website card's contour lines are brighter, so they show as clearly as on the
+  /web/ hero once the card's text-side dimming is applied.
+
 ## [1.4.1] - 2026-12-01
 
 ### Changed

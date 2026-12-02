@@ -144,7 +144,7 @@
       "  v += uPtrAmt * 0.22 * exp(-dot(d, d) * 14.0);",
       "  float n = v * 10.0;",
       "  float w = fwidth(n);",
-      "  float a = 0.30 * iso(n, w * 1.1) + 0.42 * iso(n / 5.0, w * 0.4);",
+      "  float a = 0.45 * iso(n, w * 1.1) + 0.62 * iso(n / 5.0, w * 0.4);",
       "  gl_FragColor = vec4(vec3(1.0, 0.455, 0.278) * a, a);",
       "}"
     ].join("\n");
