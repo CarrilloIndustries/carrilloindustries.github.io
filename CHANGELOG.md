@@ -6,6 +6,16 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
 alongside it.
 
+## [1.2.0] - 2026-12-01
+
+### Changed
+- The home page is now only a choice of two services: Electronics engineering services
+  and Website design services, each a large clickable card, with the logo above and the
+  contact email below.
+- The engineering datasheet moved to `/engineering/` as Revision C, with links back to
+  all services and an email link for engineering projects. Its asset paths, canonical
+  URL and title were updated for the new address.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
