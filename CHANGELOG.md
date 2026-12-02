@@ -6,6 +6,15 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
 alongside it.
 
+## [1.4.1] - 2026-12-01
+
+### Changed
+- The website card's contour lines now match the /web/ hero: the same large, slow,
+  faint waves, measured against the hero's height instead of the smaller card, so they
+  no longer look squeezed and busy.
+- The animation script's link carries its version, so browsers fetch the new one
+  instead of a cached copy.
+
 ## [1.4.0] - 2026-12-01
 
 ### Changed

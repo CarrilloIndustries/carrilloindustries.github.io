@@ -1,7 +1,7 @@
 /* Background animations for the two service cards on the splash page.
    Engineering: green circuit-board traces with signal pulses running along them (canvas 2D).
-   Websites: the wavy topographic contour lines from the web design site's hero (WebGL),
-   drawn in its orange and bending toward the pointer.
+   Websites: the wavy topographic contour lines from the web design site's hero (WebGL), at the
+   hero's own scale, speed and faintness, in its orange, bending toward the pointer.
    With prefers-reduced-motion, each card draws one still frame instead. */
 (function () {
   "use strict";
@@ -130,21 +130,21 @@
     var fs = [
       "#extension GL_OES_standard_derivatives : enable",
       "precision mediump float;",
-      "uniform vec2 uRes; uniform float uTime; uniform vec2 uPtr; uniform float uPtrAmt;",
+      "uniform vec2 uRes; uniform float uTime; uniform vec2 uPtr; uniform float uPtrAmt; uniform float uScale;",
       "float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }",
       "float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);",
       "  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y); }",
       "float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 4; k++) { v += a * noise(p); p = p * 2.03 + 17.0; a *= 0.5; } return v; }",
       "float iso(float n, float w){ float f = fract(n); return 1.0 - smoothstep(0.0, w, min(f, 1.0 - f)); }",
       "void main(){",
-      "  vec2 uv = gl_FragCoord.xy / uRes.y;",
-      "  float t = uTime * 0.05;",
-      "  float v = fbm(uv * 1.6 + vec2(t, -t * 0.6)) + 0.35 * fbm(uv * 3.1 - vec2(t * 0.7, t));",
-      "  vec2 d = (gl_FragCoord.xy - uPtr) / uRes.y;",
+      "  vec2 uv = gl_FragCoord.xy / uScale;",
+      "  float t = uTime * 0.035;",
+      "  float v = fbm(uv * 1.5 + vec2(t, -t * 0.6)) + 0.35 * fbm(uv * 3.1 - vec2(t * 0.7, t));",
+      "  vec2 d = (gl_FragCoord.xy - uPtr) / uScale;",
       "  v += uPtrAmt * 0.22 * exp(-dot(d, d) * 14.0);",
       "  float n = v * 10.0;",
       "  float w = fwidth(n);",
-      "  float a = 0.38 * iso(n, w * 1.1) + 0.55 * iso(n / 5.0, w * 0.4);",
+      "  float a = 0.30 * iso(n, w * 1.1) + 0.42 * iso(n / 5.0, w * 0.4);",
       "  gl_FragColor = vec4(vec3(1.0, 0.455, 0.278) * a, a);",
       "}"
     ].join("\n");
@@ -167,7 +167,7 @@
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var U = {};
-    ["uRes", "uTime", "uPtr", "uPtrAmt"].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    ["uRes", "uTime", "uPtr", "uPtrAmt", "uScale"].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
 
     var dpr = 1;
     function resize() {
@@ -176,6 +176,7 @@
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U.uRes, w, h);
+      gl.uniform1f(U.uScale, 800 * dpr);   // the /web/ hero is about 800 px tall
     }
 
     var ptr = { x: -9999, y: -9999, on: false }, amt = 0;
