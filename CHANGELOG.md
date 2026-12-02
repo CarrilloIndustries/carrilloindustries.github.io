@@ -6,6 +6,15 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
 alongside it.
 
+## [1.2.1] - 2026-12-01
+
+### Changed
+- Each service card on the home page now has its own brand colors: Electronics
+  engineering in the Carrillo Industries green, Website design in the web design
+  site's navy and orange, with its grid background. The colors stay the same in light
+  and dark mode.
+- The website card's bullet list no longer drifts down when its intro is short.
+
 ## [1.2.0] - 2026-12-01
 
 ### Changed

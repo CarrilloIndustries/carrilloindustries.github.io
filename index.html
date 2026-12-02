@@ -56,7 +56,7 @@ a { color: var(--accent); text-underline-offset: .18em; }
 .lockup .ink { fill: var(--ink); }
 .lockup .accent { fill: var(--accent); }
 .top h1 { margin: 0; line-height: 0; }
-.option .body { display: grid; gap: 12px; }
+.option .body { display: grid; gap: 12px; align-content: start; }
 .ask { margin: 0; font: 500 12.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 
 .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 24px); }
@@ -84,6 +84,31 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
 }
 .option:hover .go { background: var(--accent); }
 
+/* Each option wears its own brand: engineering in the Carrillo Industries green, websites in
+   the navy and orange of the web design site (/web/). Same colors in light and dark mode. */
+.option.eng {
+  --o-bg: #2E6E62; --o-ink: #F4F8F6; --o-ink-2: #D6E8E2; --o-accent: #BFE6DA; --o-code-2: #A9CFC4;
+  --o-btn: #F4F8F6; --o-btn-ink: #1F4F46; --o-btn-hover: #FFFFFF; --o-ring: #8FD3C1;
+}
+.option.web {
+  --o-bg: #16233A; --o-ink: #FFFFFF; --o-ink-2: #C9D2DE; --o-accent: #FF7447; --o-code-2: #98A5B7;
+  --o-btn: #FF7447; --o-btn-ink: #1A0A04; --o-btn-hover: #FF8F6A; --o-ring: #FF7447;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.option.web h2, .option.web .go { font-family: var(--display); }
+.option.eng, .option.web { background-color: var(--o-bg); color: var(--o-ink); border-color: var(--o-bg); }
+.option.eng p, .option.web p { color: var(--o-ink-2); }
+.option.eng .code, .option.web .code { color: var(--o-accent); }
+.option.eng .code span:last-child, .option.web .code span:last-child { color: var(--o-code-2); }
+.option.eng li::before, .option.web li::before { background: var(--o-accent); }
+.option.eng .go, .option.web .go { background: var(--o-btn); color: var(--o-btn-ink); }
+.option.eng:hover, .option.web:hover { border-color: var(--o-ring); box-shadow: 0 0 0 1.5px var(--o-ring), 0 14px 30px rgba(0,0,0,.18); }
+.option.eng:hover .go, .option.web:hover .go { background: var(--o-btn-hover); }
+.option.eng:focus-visible, .option.web:focus-visible { outline-color: var(--o-ring); }
+
 .foot { text-align: center; font: 400 12.5px/1.5 var(--mono); color: var(--ink-3); }
 
 @media (max-width: 760px) {
@@ -103,7 +128,7 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
   </header>
 
   <nav class="options" aria-label="Services">
-    <a class="option" href="engineering/">
+    <a class="option eng" href="engineering/">
       <span class="code"><span>Option A</span><span>CI-ENG</span></span>
       <h2>Electronics engineering services</h2>
       <div class="body">
@@ -117,7 +142,7 @@ li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px;
       </div>
       <span class="go">Engineering services &rarr;</span>
     </a>
-    <a class="option" href="web/">
+    <a class="option web" href="web/">
       <span class="code"><span>Option B</span><span>CI-WEB</span></span>
       <h2>Website design services</h2>
       <div class="body">
