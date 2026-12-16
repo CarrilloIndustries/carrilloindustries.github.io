@@ -15,6 +15,7 @@ out, and the pages carry no revision marks.
   layout. Tools get their own section.
 - The home page's engineering card reads "Electrical engineering services", with the title and
   high-speed layout first. The page description matches.
+- The projects table gives way to a Desktop software section showing the WPF app template.
 
 ### Removed
 - Every revision mark: the engineering page's revision letter and date, its revision history
@@ -27,6 +28,7 @@ out, and the pages carry no revision marks.
   `CHANGELOG.md` and the READMEs stay in the repos but off the site. A dev build goes to the dev
   site, behind a login; a live build goes to carrilloindustries.com.
 - A page-not-found page, `404.html`.
+- `TODO.md`, ideas saved for later. It stays off the site.
 - Board layouts: a large picture of the Avery control board under the title, and a Board layouts
   section with close-ups of five boards and 3D views of two. They are rendered from each board's
   fabrication files and 3D model, copper only, with no silkscreen or part numbers.

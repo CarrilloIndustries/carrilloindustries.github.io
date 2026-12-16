@@ -142,6 +142,7 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: clamp(26px, 3vw, 36px) clamp(20px, 3vw, 32px); }
 .board { align-content: start; }
 .board.wide { grid-column: 1 / -1; }
+.section-lede { margin: 0 0 16px; color: var(--ink-2); max-width: 46rem; }
 .layouts-note { margin: -4px 0 18px; font-size: 14px; color: var(--ink-3); max-width: 46rem; }
 .board img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--ground); }
 .specs { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -212,7 +213,7 @@ code { font: 400 .92em var(--mono); }
       <a href="../">&larr; All services</a>
       <a href="mailto:cam.carrillo@carrilloindustries.com?subject=Engineering%20project">Email about a project</a>
       <a href="#layouts">Board layouts</a>
-      <a href="#projects">Projects</a>
+      <a href="#software">Desktop software</a>
       <a href="https://github.com/CarrilloIndustries">GitHub</a>
     </nav>
   </section>
@@ -410,49 +411,15 @@ code { font: 400 .92em var(--mono); }
     <figcaption><b>Figure 9.</b> Functional block diagram. Measurements from test feed the next pass of the schematic.</figcaption>
   </figure>
 
-  <section id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title"><span class="num">6</span>Projects</h2>
-    <div class="table">
-      <table>
-        <thead>
-          <tr><th scope="col">Part number</th><th scope="col">Description</th><th scope="col">Type</th><th scope="col">Status</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="part">carrillo-wpf-template</td>
-            <td>A .NET 10 WPF starting point for hardware tools: navigation shell, MVVM, dependency injection, per-session logs, settings and tests. <code>dotnet new carrillo-wpf</code> creates a new app from it.</td>
-            <td class="type">Desktop</td>
-            <td><span class="state release">Preparing release</span></td>
-          </tr>
-          <tr>
-            <td class="part">ESP32S3-Starter</td>
-            <td>ESP-IDF v6 firmware for the ESP32-S3-DevKitC-1: status LED, a command line over native USB, and JSON telemetry a desktop tool can read.</td>
-            <td class="type">Firmware</td>
-            <td><span class="state progress">In progress</span></td>
-          </tr>
-          <tr>
-            <td class="part">Automate-BOM</td>
-            <td>Looks up live stock and pricing for a bill of materials across DigiKey, Mouser and Newark, and writes a priced Excel workbook.</td>
-            <td class="type">Tool</td>
-            <td><span class="state release">Preparing release</span></td>
-          </tr>
-          <tr>
-            <td class="part">Altium project template</td>
-            <td>New board projects that start with my design rules, stackups, title block and output jobs, plus a command that creates one.</td>
-            <td class="type">PCB tooling</td>
-            <td><span class="state planned">Planned</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tablenote">Repositories appear on <a href="https://github.com/CarrilloIndustries">GitHub</a> as they are released.</p>
+  <section id="software" aria-labelledby="software-title">
+    <h2 id="software-title"><span class="num">6</span>Desktop software</h2>
+    <p class="section-lede">The bench tools I build start from my own .NET 10 WPF template: a navigation shell, MVVM, dependency injection, per-session logs, settings and tests, so each new instrument starts with a working desktop app.</p>
+    <figure class="shot">
+      <img src="../assets/wpf-template.png" width="1280" height="800" loading="lazy"
+           alt="A desktop app made from the WPF template: a navigation pane with the Carrillo Industries logo, and a Live data page showing temperature, pressure and flow readings from a connected device.">
+      <figcaption><b>Figure 10.</b> A desktop tool made from the template, showing live readings from a connected device (here the template's built-in simulated one).</figcaption>
+    </figure>
   </section>
-
-  <figure class="shot">
-    <img src="../assets/wpf-template.png" width="1280" height="800" loading="lazy"
-         alt="A desktop app made from the WPF template: a navigation pane with the Carrillo Industries logo, and a Live data page showing temperature, pressure and flow readings from a connected device.">
-    <figcaption><b>Figure 10.</b> Typical application. A desktop tool made from the WPF template, showing live readings from a connected device (here the template's built-in simulated one).</figcaption>
-  </figure>
 
   <section aria-labelledby="notes">
     <h2 id="notes"><span class="num">7</span>Design notes</h2>
