@@ -3,8 +3,34 @@
 All notable changes to carrilloindustries.com are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project adheres to
 [Semantic Versioning](https://semver.org/). One entry is added on every push, and the
-version is bumped to match. The page's own revision letter (Rev A, Rev B, ...) is bumped
-alongside it.
+version is bumped to match. None of this shows on the site: the Pages workflow leaves this file
+out, and the pages carry no revision marks.
+
+## [1.5.0] - 2026-12-15
+
+### Changed
+- The engineering page presents Cameron Carrillo as a senior electrical engineer. The document
+  strip names the engineer and the title, the title block leads with high-speed boards and the
+  UCLA, Boeing Phantom Works and L3Harris background, and the features open with high-speed
+  layout. Tools get their own section.
+- The home page's engineering card reads "Electrical engineering services", with the title and
+  high-speed layout first. The page description matches.
+
+### Removed
+- Every revision mark: the engineering page's revision letter and date, its revision history
+  section, the "Rev C" in its footer, and the version tag on the animation script's link.
+- The engineering page's document number, CI-0001.
+
+### Added
+- `build.py` builds the site for Cloudflare Pages, project `carrilloindustries`, from this repo and
+  the web repo's `main` branch. It leaves out each repo's own records (`.pagesignore`): `VERSION`,
+  `CHANGELOG.md` and the READMEs stay in the repos but off the site. A dev build goes to the dev
+  site, behind a login; a live build goes to carrilloindustries.com.
+- A page-not-found page, `404.html`.
+- Board layouts: a large picture of the Avery control board under the title, and a Board layouts
+  section with close-ups of five boards and 3D views of two. They are rendered from each board's
+  fabrication files and 3D model, copper only, with no silkscreen or part numbers.
+- A mention of the current role, at Avery Bio.
 
 ## [1.4.2] - 2026-12-01
 

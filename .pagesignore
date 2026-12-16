@@ -1,0 +1,15 @@
+# Files that stay out of the published site. build.py reads this list (rsync-style patterns:
+# a name matches at any depth, and one ending in / matches only folders).
+# The repo keeps its own records; visitors never see them.
+.git/
+.github/
+.pagesignore
+.gitignore
+.nojekyll
+CNAME
+VERSION
+CHANGELOG.md
+README.md
+CLAUDE.md
+build.py
+dist/

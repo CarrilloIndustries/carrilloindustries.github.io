@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Carrillo Industries</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* The site's "page not found": one small datasheet sheet, in the engineering page's tokens. */
+:root {
+  --ground: #E3E9E7; --sheet: #FBFCFB; --ink: #16262A; --ink-2: #3D5055; --ink-3: #64767A;
+  --rule: #CDD8D5; --accent: #2E6E62;
+  --display: "Archivo", "Arial Black", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0B1416; --sheet: #16262A; --ink: #EEF2EF; --ink-2: #BAC8C5; --ink-3: #8C9C99;
+    --rule: #2B3D41; --accent: #4FA393;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  background: var(--ground); color: var(--ink); font: 400 16px/1.6 var(--body);
+  padding-inline: 16px; padding-block: 24px;
+}
+.sheet { width: min(100%, 34rem); background: var(--sheet); border: 1px solid var(--rule); padding: clamp(22px, 5vw, 40px); display: grid; gap: 14px; }
+.code { margin: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font: 800 clamp(28px, 6vw, 40px)/1.05 var(--display); font-stretch: 112%; }
+p { margin: 0; color: var(--ink-2); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 14px/1.4 var(--mono); padding-top: 6px; border-top: 1px solid var(--rule); }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <p class="code">Error 404</p>
+  <h1>That page isn't here.</h1>
+  <p>The address may have a typo, or the page may have moved.</p>
+  <nav aria-label="Where to go">
+    <a href="/">Home</a>
+    <a href="/engineering/">Electrical engineering</a>
+    <a href="/web/">Website design</a>
+  </nav>
+</main>
+</body>
+</html>
