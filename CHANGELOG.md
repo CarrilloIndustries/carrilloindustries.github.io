@@ -6,6 +6,20 @@ All notable changes to carrilloindustries.com are documented here. Format follow
 version is bumped to match. None of this shows on the site: the Pages workflow leaves this file
 out, and the pages carry no revision marks.
 
+## [1.6.0] - 2026-12-15
+
+### Added
+- An FPGA design section on the engineering page, section 6: the SystemVerilog SPI engine Cameron
+  wrote for Avery Bio's synthesis platform. It has a block diagram from the desktop to the test chip
+  (Figure 10), a specifications table, and a timing diagram of one frame (Figure 11), all drawn in
+  the page's own SVG. The test chip's code name and internal signal names are left out.
+
+### Changed
+- The title, introduction, features, tools and applications name the FPGA work, and the page
+  links to the new section. Desktop software and Design notes become sections 7 and 8, and the
+  desktop app screenshot becomes Figure 12.
+- The home page's engineering card and description mention FPGA logic.
+
 ## [1.5.0] - 2026-12-15
 
 ### Changed

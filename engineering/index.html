@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cameron Carrillo, Senior Electrical Engineer · Carrillo Industries</title>
-<meta name="description" content="Cameron Carrillo, senior electrical engineer: high-speed multilayer circuit boards, the firmware that runs on them, and the software that talks to both.">
+<meta name="description" content="Cameron Carrillo, senior electrical engineer: high-speed multilayer circuit boards, the FPGA logic and firmware that run on them, and the software that talks to both.">
 <meta property="og:title" content="Cameron Carrillo, Senior Electrical Engineer · Carrillo Industries">
 <meta property="og:description" content="High-speed circuit boards, the firmware that runs on them, and the software that talks to both.">
 <meta property="og:type" content="website">
@@ -136,6 +136,18 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .diagram .head-accent { fill: var(--accent); }
 .diagram .note { font: 500 11.5px var(--mono); fill: var(--accent); letter-spacing: .04em; }
 .diagram .input { font: 500 11.5px var(--mono); fill: var(--ink-3); letter-spacing: .08em; }
+.diagram .focus { stroke: var(--accent); stroke-width: 2; }
+.diagram .stack { fill: var(--sheet); stroke: var(--ink-3); stroke-width: 1; }
+.diagram .group { fill: none; stroke: var(--ink-3); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.diagram .zoom { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
+.diagram .sim { stroke: var(--accent); stroke-dasharray: 6 4; }
+.diagram .name { font: 500 13px var(--mono); fill: var(--ink); }
+.diagram .bit { font: 500 11px var(--mono); fill: var(--ink-2); }
+.diagram .sig { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.diagram .gap { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.diagram .brk { fill: none; stroke: var(--ink-3); stroke-width: 1.25; }
+.diagram .guide { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.diagram .dim { fill: none; stroke: var(--accent); stroke-width: 1; }
 .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
 
 /* ---------- Board layouts: rendered from each board's fab files, each with its key numbers ---------- */
@@ -143,6 +155,10 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .board { align-content: start; }
 .board.wide { grid-column: 1 / -1; }
 .section-lede { margin: 0 0 16px; color: var(--ink-2); max-width: 46rem; }
+.section-text { margin: 0; color: var(--ink-2); max-width: 46rem; }
+.fpga > * + * { margin-top: 20px; }
+.fpga > h2 + * { margin-top: 0; }
+.fpga > .section-lede { margin-bottom: 0; }
 .layouts-note { margin: -4px 0 18px; font-size: 14px; color: var(--ink-3); max-width: 46rem; }
 .board img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--ground); }
 .specs { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -169,6 +185,8 @@ td.type { color: var(--ink-2); white-space: nowrap; }
 .state.release { color: var(--accent); }
 .state.progress { color: var(--bronze); }
 .state.planned { color: var(--ink-3); }
+table.spec { min-width: 0; }
+@media (max-width: 560px) { table.spec td.part { white-space: normal; } }
 .tablenote { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
 code { font: 400 .92em var(--mono); }
 
@@ -206,13 +224,14 @@ code { font: 400 .92em var(--mono); }
 
   <section class="titleblock" aria-labelledby="title">
     <p class="eyebrow">Senior Electrical Engineer</p>
-    <h1 id="title">High-speed circuit boards, the firmware that runs on them, and the software that talks to both.</h1>
-    <p class="lede">I'm Cameron Carrillo. I lay out high-speed multilayer boards and take an instrument from the first block diagram through schematic, layout, bring-up and firmware to the desktop tool that drives it on the bench.</p>
+    <h1 id="title">High-speed circuit boards, the FPGA logic and firmware that run on them, and the software that talks to both.</h1>
+    <p class="lede">I'm Cameron Carrillo. I lay out high-speed multilayer boards and take an instrument from the first block diagram through schematic, layout, bring-up, FPGA logic and firmware to the desktop tool that drives it on the bench.</p>
     <p class="creds">UCLA Electrical Engineering · Boeing Phantom Works · L3Harris · Avery Bio</p>
     <nav class="links" aria-label="Page links">
       <a href="../">&larr; All services</a>
       <a href="mailto:cam.carrillo@carrilloindustries.com?subject=Engineering%20project">Email about a project</a>
       <a href="#layouts">Board layouts</a>
+      <a href="#fpga">FPGA design</a>
       <a href="#software">Desktop software</a>
       <a href="https://github.com/CarrilloIndustries">GitHub</a>
     </nav>
@@ -249,8 +268,9 @@ code { font: 400 .92em var(--mono); }
           </ul>
         </div>
         <div>
-          <h3>Firmware</h3>
+          <h3>FPGA and firmware</h3>
           <ul class="bullets">
+            <li>SystemVerilog and VHDL on Xilinx and Intel FPGAs, from register maps to timing closure</li>
             <li>C on STM32 and ESP32-S3 microcontrollers</li>
             <li>Interrupt- and DMA-driven drivers, timers and ADCs</li>
             <li>Framed binary protocols with CRC checks over USB, UART and RS-485</li>
@@ -272,6 +292,7 @@ code { font: 400 .92em var(--mono); }
         <h2 id="applications"><span class="num">2</span>Applications</h2>
         <ul class="bullets">
           <li>Research and development instruments</li>
+          <li>Test-chip bring-up and characterization</li>
           <li>Bench test fixtures and production test</li>
           <li>Data acquisition and sensor systems</li>
           <li>Control and configuration software for hardware</li>
@@ -282,6 +303,8 @@ code { font: 400 .92em var(--mono); }
         <h2 id="tools"><span class="num">3</span>Tools</h2>
         <ul class="bullets">
           <li>Altium Designer for schematic and layout</li>
+          <li>Vivado and SystemVerilog for FPGAs</li>
+          <li>LTspice, with IBIS models for signal links</li>
           <li>ESP-IDF and STM32 toolchains</li>
           <li>C#, .NET and Python</li>
           <li>Bench instruments over SCPI</li>
@@ -290,7 +313,7 @@ code { font: 400 .92em var(--mono); }
 
       <section class="description" aria-labelledby="description">
         <h2 id="description"><span class="num">4</span>Description</h2>
-        <p>Carrillo Industries is the design practice of Cameron Carrillo, a senior electrical engineer at Avery Bio whose career includes Boeing Phantom Works and L3Harris. One engineer carries a design across the whole loop, so the board, its firmware and its software are designed to fit each other.</p>
+        <p>Carrillo Industries is the design practice of Cameron Carrillo, a senior electrical engineer at Avery Bio whose career includes Boeing Phantom Works and L3Harris. One engineer carries a design across the whole loop, so the board, its FPGA logic and firmware, and its software are designed to fit each other.</p>
         <p>When the measurements say something should change, the loop runs again. The templates and tools that make each pass faster are published as open source.</p>
       </section>
     </div>
@@ -411,18 +434,171 @@ code { font: 400 .92em var(--mono); }
     <figcaption><b>Figure 9.</b> Functional block diagram. Measurements from test feed the next pass of the schematic.</figcaption>
   </figure>
 
+  <section id="fpga" class="fpga" aria-labelledby="fpga-heading">
+    <h2 id="fpga-heading"><span class="num">6</span>FPGA design</h2>
+    <p class="section-lede">For Avery Bio's synthesis platform I wrote the FPGA logic that drives a new test chip. The chip's shift-register chains take frames of any length, and off-the-shelf SPI cores shift only 8, 16 or 32 bits at a time, so I wrote the shift engine from scratch in SystemVerilog.</p>
+  <figure class="diagram">
+    <div class="scroll">
+      <svg viewBox="0 0 900 352" role="img" aria-labelledby="fig10-title">
+        <title id="fig10-title">Block diagram. The desktop console talks over USB to an STM32H735 bridge, which talks over SPI to the Artix-7 FPGA, which drives the test chip's five shift-register chains. Inside the FPGA, in one 100 MHz clock domain, a control SPI slave feeds five register files with block-RAM buffers, which feed five SPI engines that drive the chip. In simulation, a model of the chip's chains connects to the engines.</title>
+        <defs>
+          <marker id="fig10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path class="head" d="M0 0L10 5L0 10Z"/>
+          </marker>
+          <marker id="fig10-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path class="head-accent" d="M0 0L10 5L0 10Z"/>
+          </marker>
+        </defs>
+
+        <rect class="box" x="30" y="24" width="170" height="60"/>
+        <text class="label" x="115" y="50" text-anchor="middle">Desktop console</text>
+        <text class="sub" x="115" y="69" text-anchor="middle">C#, FPGA simulator</text>
+        <rect class="box" x="253" y="24" width="170" height="60"/>
+        <text class="label" x="338" y="50" text-anchor="middle">STM32H735 bridge</text>
+        <text class="sub" x="338" y="69" text-anchor="middle">C, USB to SPI</text>
+        <rect class="box focus" x="476" y="24" width="170" height="60"/>
+        <text class="label" x="561" y="50" text-anchor="middle">Artix-7 FPGA</text>
+        <text class="sub" x="561" y="69" text-anchor="middle">XC7A200T</text>
+        <rect class="box" x="700" y="24" width="170" height="60"/>
+        <text class="label" x="785" y="50" text-anchor="middle">Test chip</text>
+        <text class="sub" x="785" y="69" text-anchor="middle">shift-register chains</text>
+        <path class="wire" d="M203 54H250" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <text class="sub" x="226.5" y="46" text-anchor="middle">USB</text>
+        <path class="wire" d="M426 54H473" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <text class="sub" x="449.5" y="46" text-anchor="middle">SPI</text>
+        <path class="wire" d="M649 54H697" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <text class="sub" x="673" y="46" text-anchor="middle">SPI ×5</text>
+        <path class="zoom" d="M476 84L30 124M646 84L870 124"/>
+        <rect class="group" x="30" y="124" width="840" height="212"/>
+        <text class="input" x="46" y="148">INSIDE THE FPGA · ONE 100 MHz CLOCK DOMAIN</text>
+        <rect class="box" x="130" y="164" width="170" height="70"/>
+        <text class="label" x="215" y="190" text-anchor="middle">Control SPI slave</text>
+        <text class="sub" x="215" y="209" text-anchor="middle">synchronizer, deglitch</text>
+        <text class="sub" x="215" y="224" text-anchor="middle">register bus master</text>
+        <rect class="stack" x="358" y="172" width="170" height="70"/>
+        <rect class="stack" x="354" y="168" width="170" height="70"/>
+        <rect class="box" x="350" y="164" width="170" height="70"/>
+        <text class="label" x="435" y="190" text-anchor="middle">Register file ×5</text>
+        <text class="sub" x="435" y="209" text-anchor="middle">register map</text>
+        <text class="sub" x="435" y="224" text-anchor="middle">2 block-RAM buffers</text>
+        <rect class="stack" x="588" y="172" width="170" height="70"/>
+        <rect class="stack" x="584" y="168" width="170" height="70"/>
+        <rect class="box focus" x="580" y="164" width="170" height="70"/>
+        <text class="label" x="665" y="190" text-anchor="middle">SPI engine ×5</text>
+        <text class="sub" x="665" y="209" text-anchor="middle">frames to 4,096 bits</text>
+        <text class="sub" x="665" y="224" text-anchor="middle">LOAD strobe, divider</text>
+        <path class="wire" d="M33 199H127" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <text class="sub" x="80" y="191" text-anchor="middle">from bridge</text>
+        <path class="wire" d="M303 199H347" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <path class="wire" d="M531 199H577" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <path class="wire" d="M761 199H867" marker-start="url(#fig10-arrow)" marker-end="url(#fig10-arrow)"/>
+        <text class="sub" x="814" y="191" text-anchor="middle">to chip</text>
+        <rect class="box sim" x="580" y="280" width="170" height="44"/>
+        <text class="label" x="665" y="299" text-anchor="middle">Chain model</text>
+        <text class="sub" x="665" y="316" text-anchor="middle">simulation only</text>
+        <path class="loop" d="M665 245V277" marker-start="url(#fig10-arrow-accent)" marker-end="url(#fig10-arrow-accent)"/>
+        <text class="input" x="46" y="320">ILA DEBUG CORE · TCL BATCH BUILD · BOOTS FROM FLASH</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 10.</b> The FPGA in Avery Bio's synthesis platform, from the desktop to the test chip. Each of the five engines runs its own chain, and in simulation a model of the chip's chains stands in for the chip.
+      <ul class="specs"><li>Artix-7 XC7A200T</li><li>SystemVerilog</li><li>5 SPI engines</li><li>Frames to 4,096 bits</li></ul>
+    </figcaption>
+  </figure>
+    <p class="section-text">The FPGA takes its commands from an STM32 bridge that links it to the desktop console. The console has its own simulator of the FPGA, with fault injection, so its 1,370 automated tests run without a board. The whole path, from the desktop to the chains and back, was proven on hardware ahead of the first chip. I also modeled the cable link between chip and FPGA in LTspice from the parts' IBIS models, sweeping its termination.</p>
+    <div class="table">
+      <table class="spec">
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td class="part">Device</td><td>Xilinx Artix-7 XC7A200T, on a Trenz TE0713 module</td></tr>
+          <tr><td class="part">Logic</td><td>SystemVerilog, about 19,500 lines with its testbenches</td></tr>
+          <tr><td class="part">Frame length</td><td>Any length up to 4,096 bits, set at run time</td></tr>
+          <tr><td class="part">SPI clock</td><td>Up to 50 MHz, from a divider set at run time</td></tr>
+          <tr><td class="part">Engines</td><td>Five, one per chain, each with its own register map and two block-RAM buffers</td></tr>
+          <tr><td class="part">Timing</td><td>One 100 MHz clock domain, met on every path: worst slack +0.107 ns setup, +0.058 ns hold</td></tr>
+          <tr><td class="part">Resources</td><td>6,872 LUTs (5.1 %), 5,312 flip-flops, 10 block RAMs</td></tr>
+          <tr><td class="part">Verification</td><td>12 testbenches, including a model of the chip's chains; design-rule and clock-domain-crossing checks clean</td></tr>
+          <tr><td class="part">On hardware</td><td>500 of 500 bridge transactions correct; every chain on the test hardware read back clean; frames of 16 to 4,096 bits exercised</td></tr>
+          <tr><td class="part">Build and debug</td><td>A scripted Tcl build with pass-fail gates; in-FPGA logic analyzer captures; boots from flash</td></tr>
+        </tbody>
+      </table>
+    </div>
+  <figure class="diagram">
+    <div class="scroll">
+      <svg viewBox="0 0 900 324" role="img" aria-labelledby="fig11-title">
+        <title id="fig11-title">Timing diagram of one frame. LOAD is asserted before the first clock edge; SCLK then runs N cycles while bits D0 to DN−1 shift out on MOSI and bits Q0 to QN−1 come back on MISO; LOAD is released after the last edge, which latches the chain.</title>
+        <text class="name" x="24" y="66">SCLK</text>
+        <text class="name" x="24" y="116">MOSI</text>
+        <text class="name" x="24" y="166">MISO</text>
+        <text class="name" x="24" y="216">LOAD</text>
+        <path class="guide" d="M160 44V248"/>
+        <path class="guide" d="M216 44V248"/>
+        <path class="guide" d="M624 44V248"/>
+        <path class="guide" d="M664 44V248"/>
+        <path class="sig" d="M104 70H190H216V52H242V70H268V52H294V70H320V52H346V70H372V52H398V70"/>
+        <path class="gap" d="M398 70H468"/>
+        <path class="sig" d="M468 70H494V52H520V70H546V52H572V70H598V52H624V70H880"/>
+        <path class="sig" d="M104 111H190M624 111H880"/>
+        <path class="sig" d="M190 111L194 102H238L242 111L238 120H194Z"/>
+        <text class="bit" x="216" y="115" text-anchor="middle">D0</text>
+        <path class="sig" d="M242 111L246 102H290L294 111L290 120H246Z"/>
+        <text class="bit" x="268" y="115" text-anchor="middle">D1</text>
+        <path class="sig" d="M294 111L298 102H342L346 111L342 120H298Z"/>
+        <text class="bit" x="320" y="115" text-anchor="middle">D2</text>
+        <path class="sig" d="M346 111L350 102H394L398 111L394 120H350Z"/>
+        <text class="bit" x="372" y="115" text-anchor="middle">D3</text>
+        <path class="gap" d="M402 102H464M402 120H464"/>
+        <path class="sig" d="M468 111L472 102H516L520 111L516 120H472Z"/>
+        <text class="bit" x="494" y="115" text-anchor="middle">DN−3</text>
+        <path class="sig" d="M520 111L524 102H568L572 111L568 120H524Z"/>
+        <text class="bit" x="546" y="115" text-anchor="middle">DN−2</text>
+        <path class="sig" d="M572 111L576 102H620L624 111L620 120H576Z"/>
+        <text class="bit" x="598" y="115" text-anchor="middle">DN−1</text>
+        <path class="sig" d="M104 161H200M634 161H880"/>
+        <path class="sig" d="M200 161L204 152H248L252 161L248 170H204Z"/>
+        <text class="bit" x="226" y="165" text-anchor="middle">Q0</text>
+        <path class="sig" d="M252 161L256 152H300L304 161L300 170H256Z"/>
+        <text class="bit" x="278" y="165" text-anchor="middle">Q1</text>
+        <path class="sig" d="M304 161L308 152H352L356 161L352 170H308Z"/>
+        <text class="bit" x="330" y="165" text-anchor="middle">Q2</text>
+        <path class="sig" d="M356 161L360 152H404L408 161L404 170H360Z"/>
+        <text class="bit" x="382" y="165" text-anchor="middle">Q3</text>
+        <path class="gap" d="M412 152H474M412 170H474"/>
+        <path class="sig" d="M478 161L482 152H526L530 161L526 170H482Z"/>
+        <text class="bit" x="504" y="165" text-anchor="middle">QN−3</text>
+        <path class="sig" d="M530 161L534 152H578L582 161L578 170H534Z"/>
+        <text class="bit" x="556" y="165" text-anchor="middle">QN−2</text>
+        <path class="sig" d="M582 161L586 152H630L634 161L630 170H586Z"/>
+        <text class="bit" x="608" y="165" text-anchor="middle">QN−1</text>
+        <path class="sig" d="M104 220H160V202H398M468 202H664V220H880"/>
+        <path class="gap" d="M398 202H468"/>
+        <text class="note" x="674" y="195">release latches the chain</text>
+        <path class="brk" d="M427 232L437 50M435 232L445 50"/>
+        <path class="dim" d="M268 34V42M320 34V42M268 38H320"/>
+        <text class="note" x="328" y="42">period set at run time, down to 20 ns</text>
+        <path class="dim" d="M160 256V266M216 256V266M160 261H216"/>
+        <text class="note" x="188" y="280" text-anchor="middle">setup</text>
+        <path class="dim" d="M624 256V266M664 256V266M624 261H664"/>
+        <text class="note" x="644" y="280" text-anchor="middle">hold</text>
+        <path class="dim" d="M190 288V298M624 288V298M190 293H624"/>
+        <text class="note" x="407" y="312" text-anchor="middle">N bits: any length up to 4,096, set at run time</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 11.</b> One frame from an SPI engine. LOAD frames the shift, and its release latches the chain. The frame length, the clock divider, and LOAD's polarity, setup and hold are all set at run time.</figcaption>
+  </figure>
+  </section>
+
   <section id="software" aria-labelledby="software-title">
-    <h2 id="software-title"><span class="num">6</span>Desktop software</h2>
+    <h2 id="software-title"><span class="num">7</span>Desktop software</h2>
     <p class="section-lede">The bench tools I build start from my own .NET 10 WPF template: a navigation shell, MVVM, dependency injection, per-session logs, settings and tests, so each new instrument starts with a working desktop app.</p>
     <figure class="shot">
       <img src="../assets/wpf-template.png" width="1280" height="800" loading="lazy"
            alt="A desktop app made from the WPF template: a navigation pane with the Carrillo Industries logo, and a Live data page showing temperature, pressure and flow readings from a connected device.">
-      <figcaption><b>Figure 10.</b> A desktop tool made from the template, showing live readings from a connected device (here the template's built-in simulated one).</figcaption>
+      <figcaption><b>Figure 12.</b> A desktop tool made from the template, showing live readings from a connected device (here the template's built-in simulated one).</figcaption>
     </figure>
   </section>
 
   <section aria-labelledby="notes">
-    <h2 id="notes"><span class="num">7</span>Design notes</h2>
+    <h2 id="notes"><span class="num">8</span>Design notes</h2>
     <dl class="notes">
       <div><dt>Measure first</dt><dd>A claim about speed or noise comes with a number, and a fix comes with the measurement that proved it.</dd></div>
       <div><dt>Write down the root cause</dt><dd>Every hard problem gets a short record: the symptom, the real cause, the fix, and what keeps it from coming back.</dd></div>
